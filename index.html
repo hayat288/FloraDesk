@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+
+<body>
+    <header>
+        <h1>FloraDesk</h1>
+        <div class="choix-ville">
+            <label for="ville">Ville de la pépinière</label>
+            <select id="ville" name="ville"></select>
+        </div>
+    </header>
+    <main>
+        <!-- méteo -->
+        <section class="meteo">
+            <h2 id="titre">Météo de la pépinière</h2>
+
+            <div id="meteo-contenu">
+                <div>
+                    <span class="temp"> température actuelle <span id="meteo-ville">.....</span></span>
+                    <p id="meteo-temp">....°C</p>
+                </div>
+                <div class="meteo-info">
+                    <div>
+                        <span>Vent</span>
+                        <p id="meteo-vent">-- km/h</p>
+                    </div>
+                    <div>
+                        <span>Précipitations</span>
+                        <p id="meteo-pluie">-- mm</p>
+                    </div>
+                </div>
+                <p id="meteo-conseil" class="conseil">--</p>
+            </div>
+        </section>
+
+        <!-- KPIs -->
+        <article class="kpi">
+            <h3 class="label">Références</h3>
+            <p id="kpi-references" class="valeur">0</p>
+        </article>
+        <article class="kpi">
+            <h3 class="label">Quantité totale</h3>
+            <p id="kpi-quantite" class="valeur">0</p>
+        </article>
+        <article class="kpi">
+            <h3 class="label">Valeur du stock</h3>
+            <p class="valeur"><span id="kpi-valeur">0</span> DH</p>
+        </article>
+        </section>
+
+        <!-- RECHERCHE / FILTRE / TRI -->
+        <section class="outils">
+            <div class="live-Search">
+                <label for="">recherche :</label>
+                <input type="text" placeholder="entrer le nom">
+            </div>
+            <select name="" id="filter">
+                <option value="category">category</option>
+            </select>
+
+            <div class="champ">
+                <label for="tri">Trier par</label>
+                <select id="tri">
+                    <option value="All">all</option>
+                    <option value="nom-asc">Nom (A-Z)</option>
+                    <option value="nom-desc">Nom (Z-A)</option>
+                    <option value="prix-asc">Prix croissant</option>
+                    <option value="prix-desc">Prix décroissant</option>
+                    <option value="quantite-asc">Quantité croissante</option>
+                    <option value="quantite-desc">Quantité décroissante</option>
+                </select>
+            </div>
+
+            <button id="ajout">ajouter</button>
+
+        </section>
+
+        <!-- les plants -->
+
+        <section>
+            <h2 id="titre-inventaire" class="visually-hidden">Inventaire des plantes</h2>
+
+            <p id="loader" class="etat" hidden>Consultation du carnet...</p>
+
+            <div id="erreur" class="etat erreur" role="alert" hidden>
+                <p>Impossible de charger l'inventaire.</p>
+                <button type="button" id="btn-reessayer" class="btn">Réessayer</button>
+            </div>
+
+            <div id="vide" class="etat" hidden>
+                <p>Aucun spécimen trouvé dans l'herbier.</p>
+            </div>
+
+
+            <div id="liste" class="grille"></div>
+        </section>
+    </main>
+
+    <!-- modale d'ajout et de modification  -->
+    <dialog id="modal" aria-labelledby="modal-titre">
+        <form id="form-plante" novalidate>
+            <h2 id="modal-titre">Nouveau spécimen</h2>
+
+            <div class="champ">
+                <label for="nom">Nom commun</label>
+                <input type="text" id="nom" required>
+                <small class="err-champ" id="errNom"></small>
+            </div>
+
+            <div class="champ">
+                <label for="nomScientifique">Nom scientifique</label>
+                <input type="text" id="nomScientifique">
+                <small class="err-champ" id="errSci"></small>
+            </div>
+
+            <div class="champ">
+                <label for="category">Catégorie</label>
+                <select id="category" required>
+                    <option value="">-- Choisir --</option>
+                    <option value=""></option>
+                </select>
+                <small class="err-champ" id="errCategory"></small>
+            </div>
+
+            <div class="champ">
+                <label for="exposition">Exposition</label>
+                <select id="exposition" required>
+                    <option value="">-- Choisir --</option>
+                </select>
+                <small class="err-champ" id="errExposition"></small>
+            </div>
+
+            <div class="champ">
+                <label for="quantite">Quantité</label>
+                <input type="text" id="quantite" inputmode="numeric" required>
+                <small class="err-champ" id="errQty"></small>
+            </div>
+
+            <div class="champ">
+                <label for="prix">Prix unitaire (DH)</label>
+                <input type="text" id="prix" inputmode="decimal" required>
+                <small class="err-champ" id="errPrix"></small>
+            </div>
+
+            <div class="champ">
+                <label for="image">URL de l'image (optionnel)</label>
+                <input type="url" id="image" placeholder="https://...">
+                <small class="err-champ" id="errImg"></small>
+            </div>
+
+            <div class="actions-modal">
+                <button type="button" id="btn-annuler">Annuler</button>
+                <button type="submit" id="btn-enregistrer">Enregistrer</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- modul de suppression -->
+    <dialog id="modal-suppression" aria-labelledby="supp-titre">
+        <h2 id="supp-titre">Supprimer ce spécimen ?</h2>
+        <p id="supp-texte"></p>
+        <div class="actions-modal">
+            <button type="button" id="supp-annuler">Annuler</button>
+            <button type="button" id="supp-confirmer">Supprimer</button>
+        </div>
+    </dialog>
+
+    <footer class="pied">
+        <p>FloraDesk · </p>
+    </footer>
+
+</body>
+
+</html>
