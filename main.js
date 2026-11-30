@@ -1,4 +1,4 @@
-import { getPlantes, createPlantes} from "./api.js"
+import { getPlantes, createPlantes, deletPlantes} from "./api.js"
 const liste = document.getElementById("liste")
 const nom = document.getElementById("nom")
 const category = document.getElementById("category")
@@ -12,8 +12,13 @@ const errExposition = document.getElementById("errExposition")
 const errQty = document.getElementById("errQty")
 const errPrix = document.getElementById("errPrix")
 
+const modalSup = document.getElementById("modal-suppression")
+
 let allProducts = []
+let idASupprimer = null 
+
 function afficher(items) {
+liste.innerHTML = ""
 
     items.forEach(c => {
         const card = document.createElement("div")
@@ -41,8 +46,16 @@ function afficher(items) {
         image.src = c.image
         image.alt = c.name
 
+        const btnSup = document.createElement("button")
+        btnSup.textContent = "supprimer"
+        btnSup.setAttribute("data-id",c.id)
+        btnSup.addEventListener("click",()=>{
+            idASupprimer = c.id
+            modalSup.showModal()
+        })
 
-        card.append(image, name, scientificName, category, exposition, quantity, price)
+
+        card.append(image, name, scientificName, category, exposition, quantity, price, btnSup)
         liste.appendChild(card)
     })
 }
@@ -117,4 +130,28 @@ const btnAnnuler = document.getElementById("btn-annuler")
 btnAnnuler.addEventListener("click",()=>{
     modal.close()
 })
+
+// suppression
+const supAnnuler = document.getElementById("supp-annuler")
+const confirmSup = document.getElementById("supp-confirmer")
+
+supAnnuler.addEventListener("click", ()=>{
+    modalSup.close()
+})
+
+confirmSup.addEventListener("click", () => {
+    const ok = deletPlantes(idASupprimer)
+
+    if (ok) {
+        afficher(allProducts)
+        modalSup.close()
+        idASupprimer = null
+        Swal.fire({
+            title: "Supprimée !",
+            text: "La plante a été supprimée",
+            icon: "success"
+        })
+    }
+})
+
 charger() 
