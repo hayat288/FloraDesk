@@ -1,5 +1,9 @@
-export async function getPlantes() {
-    const { data } = await axios.get("./data.json/plantes.json");
+import {plants} from "./data.json/plantes.js"
+export function getPlantes() {
+    return plants
+}
 
-    return data.plants;
+export function createPlantes(plante) {
+    plants.unshift(plante)
+    return true
 }

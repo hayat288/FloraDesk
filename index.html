@@ -214,7 +214,7 @@
     <!-- modale d'ajout et de modification  -->
     <dialog id="modal" aria-labelledby="modal-titre" class="border-0 rounded-3 p-0 shadow-lg bg-white"
         style="width: min(94vw, 620px); max-width: 100%;">
-        <form id="form-plante" novalidate class="p-4 p-sm-5">
+        <section id="form-plante" novalidate class="p-4 p-sm-5">
 
             <div class="mb-4">
                 <h2 id="modal-titre" class="h4 fw-bold text-dark mb-1">Ajouter une plante</h2>
@@ -245,6 +245,11 @@
                     </label>
                     <select id="category" class="form-select py-2" required>
                         <option value="">Choisir...</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
                     </select>
                     <small class="err-champ d-block mt-1" id="errCategory"
                         style="color: #c0563a; font-size: 0.78rem;"></small>
@@ -256,6 +261,10 @@
                     </label>
                     <select id="exposition" class="form-select py-2" required>
                         <option value="">Choisir...</option>
+                        <option value="Plein soleil">Plein soleil</option>
+                        <option value="Mi-ombre">Mi-ombre</option>
+                        <option value="Lumière indirecte">Lumière indirecte</option>
+                        <option value="Ombre">Ombre</option>
                     </select>
                     <small class="err-champ d-block mt-1" id="errExposition"
                         style="color: #c0563a; font-size: 0.78rem;"></small>
@@ -294,12 +303,12 @@
                 <button type="button" id="btn-annuler" class="btn btn-light border px-4 py-2 fw-medium">
                     Annuler
                 </button>
-                <button type="submit" id="btn-enregistrer" class="btn text-white px-4 py-2 fw-semibold"
+                <button type="button" id="btn-enregistrer" class="btn text-white px-4 py-2 fw-semibold"
                     style="background-color: #2f5d3a;">
                     Enregistrer
                 </button>
             </div>
-        </form>
+        </section>
     </dialog>
 
     <!-- modul de suppression -->
@@ -331,6 +340,7 @@
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
     <script src="main.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 </body>
 
