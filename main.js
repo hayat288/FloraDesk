@@ -1,4 +1,4 @@
-import { getPlantes, createPlantes, deletPlantes} from "./api.js"
+import { getPlantes, createPlantes, deletPlantes, modifyPlantes } from "./api.js"
 const liste = document.getElementById("liste")
 const nom = document.getElementById("nom")
 const category = document.getElementById("category")
@@ -12,17 +12,19 @@ const errExposition = document.getElementById("errExposition")
 const errQty = document.getElementById("errQty")
 const errPrix = document.getElementById("errPrix")
 
+const modal = document.getElementById("modal")
 const modalSup = document.getElementById("modal-suppression")
 
 let allProducts = []
-let idASupprimer = null 
+let idASupprimer = null
+let idModif = null
 
 function afficher(items) {
-liste.innerHTML = ""
+    liste.innerHTML = ""
 
     items.forEach(c => {
         const card = document.createElement("div")
-        card.classList.add("card")
+        card.classList.add("plts")
 
         const name = document.createElement("h4")
         name.textContent = c.name
@@ -30,48 +32,69 @@ liste.innerHTML = ""
         const scientificName = document.createElement("h6")
         scientificName.textContent = c.scientificName
 
-        const category = document.createElement("span")
+        const category = document.createElement("h6")
         category.textContent = c.category
 
         const exposition = document.createElement("h6")
         exposition.textContent = c.exposition
 
-        const quantity = document.createElement("h5")
-        quantity.textContent = c.quantity
+        const quantity = document.createElement("h6")
+        quantity.textContent = " quantity: " +c.quantity  
 
-        const price = document.createElement("h5")
-        price.textContent = c.price + " DH"
+        const price = document.createElement("h6")
+        price.textContent = "price " + c.price + " DH"
 
         const image = document.createElement("img")
+        image.classList.add("img")
         image.src = c.image
         image.alt = c.name
 
         const btnSup = document.createElement("button")
-        btnSup.textContent = "supprimer"
-        btnSup.setAttribute("data-id",c.id)
-        btnSup.addEventListener("click",()=>{
+        btnSup.textContent = "🗑️"
+        btnSup.classList.add("btnSup")
+        btnSup.setAttribute("data-id", c.id)
+        btnSup.addEventListener("click", () => {
             idASupprimer = c.id
             modalSup.showModal()
         })
 
+        const btnModify = document.createElement("button")
+        btnModify.textContent = "✏️"
+        btnModify.setAttribute("data-id", c.id)
+        btnModify.classList.add("btnModify")
+        btnModify.addEventListener("click", () => {
+            idModif = c.id
+            nom.value = c.name
+            document.getElementById("nomScientifique").value = c.scientificName
+            document.getElementById("category").value = c.category
+            document.getElementById("exposition").value = c.exposition
+            quantite.value = c.quantity
+            prix.value = c.price
+            document.getElementById("image").value = c.image
+            modal.showModal()
+        })
 
-        card.append(image, name, scientificName, category, exposition, quantity, price, btnSup)
+
+        card.append(image, name, scientificName, category, exposition, quantity, price, btnSup, btnModify)
         liste.appendChild(card)
     })
 }
-async function charger() {
-     allProducts = await getPlantes()
+function charger() {
+    allProducts = getPlantes()
     afficher(allProducts)
 }
 
 const btnAjoute = document.getElementById("ajout")
-const modal = document.getElementById("modal")
-btnAjoute.addEventListener("click",()=>{
+btnAjoute.addEventListener("click", () => {
+    idModif = null
+    form.reset()
     modal.showModal()
 })
 
-const btnEnrejustrer = document.getElementById("btn-enregistrer")
-btnEnrejustrer.addEventListener("click", () => {
+const form = document.getElementById("form-plante")
+form.addEventListener("submit", (e) => {
+    e.preventDefault()
+
     errNom.textContent = ""
     errCategory.textContent = ""
     errExposition.textContent = ""
@@ -83,6 +106,7 @@ btnEnrejustrer.addEventListener("click", () => {
         errNom.textContent = "Champ obligatoire"
         valide = false
     }
+
     if (category.value === "") {
         errCategory.textContent = "Champ obligatoire"
         valide = false
@@ -102,7 +126,6 @@ btnEnrejustrer.addEventListener("click", () => {
 
     if (valide) {
         const nouvellePlante = {
-            id: Date.now(),
             name: nom.value.trim(),
             scientificName: document.getElementById("nomScientifique").value.trim(),
             category: category.value,
@@ -112,22 +135,36 @@ btnEnrejustrer.addEventListener("click", () => {
             image: document.getElementById("image").value.trim()
         }
 
-       const ok = createPlantes(nouvellePlante)
+        let ok
+        let message
 
-    if (ok) {
-        afficher(allProducts)
-        modal.close()
-        Swal.fire({
-            title: "Success!",
-            text: "Your card has been created",
-            icon: "success"
-        })
-    }
+        if (idModif === null) {
+            nouvellePlante.id = Date.now()
+            ok = createPlantes(nouvellePlante)
+            message = "Your card has been created"
+        } else {
+            ok = modifyPlantes(idModif, nouvellePlante)
+            message = "Your card has been updated"
+        }
+
+        if (ok) {
+            afficher(allProducts)
+            modal.close()
+            idModif = null
+            form.reset()
+            Swal.fire({
+                title: "Success!",
+                text: message,
+                icon: "success"
+            })
+        }
     }
 })
 
 const btnAnnuler = document.getElementById("btn-annuler")
-btnAnnuler.addEventListener("click",()=>{
+btnAnnuler.addEventListener("click", () => {
+    idModif = null
+    form.reset()
     modal.close()
 })
 
@@ -135,7 +172,7 @@ btnAnnuler.addEventListener("click",()=>{
 const supAnnuler = document.getElementById("supp-annuler")
 const confirmSup = document.getElementById("supp-confirmer")
 
-supAnnuler.addEventListener("click", ()=>{
+supAnnuler.addEventListener("click", () => {
     modalSup.close()
 })
 
@@ -153,5 +190,19 @@ confirmSup.addEventListener("click", () => {
         })
     }
 })
+
+
+    // let ok
+    // let message
+
+    // if (idModif === null) {
+    //     donnees.id = Date.now()
+    //     createPlantes(donnees)
+    //     message = "Your card has been created"
+    // } else {
+    //     modifyPlantes(idModif, donnees)
+    //     message = "Your card has been updated"
+    // }
+
 
 charger() 
