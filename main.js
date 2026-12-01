@@ -1,4 +1,5 @@
 import { getPlantes, createPlantes, deletPlantes, modifyPlantes } from "./api.js"
+import { plants } from "./data.json/plantes.js"
 const liste = document.getElementById("liste")
 const nom = document.getElementById("nom")
 const category = document.getElementById("category")
@@ -28,6 +29,7 @@ function afficher(items) {
 
         const name = document.createElement("h4")
         name.textContent = c.name
+        name.classList.add("name")
 
         const scientificName = document.createElement("h6")
         scientificName.textContent = c.scientificName
@@ -39,7 +41,16 @@ function afficher(items) {
         exposition.textContent = c.exposition
 
         const quantity = document.createElement("h6")
-        quantity.textContent = " quantity: " +c.quantity  
+        quantity.textContent = " quantity: " + c.quantity
+        if (c.quantity <= 5) {
+            const msg = document.createElement("p");
+            msg.textContent = "⚠️ Stock faible !";
+            msg.classList.add
+            msg.style.color = "white";
+            msg.style.backgroundColor = "red"
+            msg.style.borderRadius = "30px"
+            card.appendChild(msg)
+        }
 
         const price = document.createElement("h6")
         price.textContent = "price " + c.price + " DH"
@@ -190,19 +201,17 @@ confirmSup.addEventListener("click", () => {
         })
     }
 })
+// live search
+const search = document.getElementById("search-input")
+search.addEventListener("input", () => {
+    const valeur = search.value.toLowerCase().trim()
+    console.log(valeur);
+    const recherche = plants.filter((t) => t.name.toLocaleLowerCase().trim().includes(valeur))
+    console.log(recherche);
+    afficher(recherche)
 
+})
 
-    // let ok
-    // let message
-
-    // if (idModif === null) {
-    //     donnees.id = Date.now()
-    //     createPlantes(donnees)
-    //     message = "Your card has been created"
-    // } else {
-    //     modifyPlantes(idModif, donnees)
-    //     message = "Your card has been updated"
-    // }
 
 
 charger() 

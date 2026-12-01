@@ -10,6 +10,10 @@
     height: 170px;
     object-fit: cover;
     display: block;
+
+}
+.name{
+    color: rgb(82, 129, 82);
 }
 .plts{
     background-color: #f4f8f2;
@@ -22,7 +26,7 @@
     width: 30px;
     height: 30px;
     padding: 0;
-    margin: 0;
+    margin: 0 ;
     background-color: white;
     border: none;
     border-radius: 50%;
