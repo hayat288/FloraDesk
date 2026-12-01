@@ -201,16 +201,25 @@ confirmSup.addEventListener("click", () => {
         })
     }
 })
-// live search
+// live search and filtrage
 const search = document.getElementById("search-input")
-search.addEventListener("input", () => {
-    const valeur = search.value.toLowerCase().trim()
-    console.log(valeur);
-    const recherche = plants.filter((t) => t.name.toLocaleLowerCase().trim().includes(valeur))
-    console.log(recherche);
-    afficher(recherche)
+const selectedValue = document.getElementById("filter")
 
-})
+function filtrage(){
+        const valeur = search.value.toLowerCase().trim()
+        const category = selectedValue.value
+        console.log(category);
+        const resultat = plants.filter((t) => {
+           const nameSearch = t.name.toLowerCase().trim().includes(valeur)
+            const categoryFiltre = category === "all" || t.category === category
+            return nameSearch && categoryFiltre
+        })
+        afficher(resultat)
+    }
+    search.addEventListener("input",filtrage)
+    selectedValue.addEventListener("change", filtrage)
+        
+
 
 
 
