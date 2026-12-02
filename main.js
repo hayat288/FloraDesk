@@ -1,4 +1,4 @@
-import { getPlantes, createPlantes, deletPlantes, modifyPlantes } from "./api.js"
+import { getPlantes, createPlantes, deletPlantes, modifyPlantes, filtrage} from "./api.js"
 import { plants } from "./data.json/plantes.js"
 const liste = document.getElementById("liste")
 const nom = document.getElementById("nom")
@@ -15,12 +15,13 @@ const errPrix = document.getElementById("errPrix")
 
 const modal = document.getElementById("modal")
 const modalSup = document.getElementById("modal-suppression")
+const modalTitre = document.getElementById("modal-titre")
 
 let allProducts = []
 let idASupprimer = null
 let idModif = null
 
-function afficher(items) {
+export function afficher(items) {
     liste.innerHTML = ""
 
     items.forEach(c => {
@@ -66,6 +67,8 @@ function afficher(items) {
         btnSup.setAttribute("data-id", c.id)
         btnSup.addEventListener("click", () => {
             idASupprimer = c.id
+            console.log(idASupprimer);
+            
             modalSup.showModal()
         })
 
@@ -74,6 +77,7 @@ function afficher(items) {
         btnModify.setAttribute("data-id", c.id)
         btnModify.classList.add("btnModify")
         btnModify.addEventListener("click", () => {
+            modalTitre.textContent = "modifier une plante"
             idModif = c.id
             nom.value = c.name
             document.getElementById("nomScientifique").value = c.scientificName
@@ -94,7 +98,15 @@ function charger() {
     allProducts = getPlantes()
     afficher(allProducts)
 }
+// live search and filtrage et le tri
+const search = document.getElementById("search-input")    //live search
+const selectedValue = document.getElementById("filter")   // filtrage par category
+const selectedTri = document.getElementById("tri")        //le tri
 
+search.addEventListener("input",filtrage)
+selectedValue.addEventListener("change", filtrage)
+selectedTri.addEventListener("change", filtrage)
+// btn d'ajouter
 const btnAjoute = document.getElementById("ajout")
 btnAjoute.addEventListener("click", () => {
     idModif = null
@@ -141,8 +153,8 @@ form.addEventListener("submit", (e) => {
             scientificName: document.getElementById("nomScientifique").value.trim(),
             category: category.value,
             exposition: exposition.value,
-            quantity: parseInt(quantite.value),
-            price: parseFloat(prix.value.replace(",", ".")),
+            quantity:quantite.value,
+            price: prix.value,
             image: document.getElementById("image").value.trim()
         }
 
@@ -201,26 +213,5 @@ confirmSup.addEventListener("click", () => {
         })
     }
 })
-// live search and filtrage
-const search = document.getElementById("search-input")
-const selectedValue = document.getElementById("filter")
-
-function filtrage(){
-        const valeur = search.value.toLowerCase().trim()
-        const category = selectedValue.value
-        console.log(category);
-        const resultat = plants.filter((t) => {
-           const nameSearch = t.name.toLowerCase().trim().includes(valeur)
-            const categoryFiltre = category === "all" || t.category === category
-            return nameSearch && categoryFiltre
-        })
-        afficher(resultat)
-    }
-    search.addEventListener("input",filtrage)
-    selectedValue.addEventListener("change", filtrage)
-        
-
-
-
-
+  
 charger() 
