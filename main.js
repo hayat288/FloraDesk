@@ -1,5 +1,5 @@
-import { getPlantes, createPlantes, deletPlantes, modifyPlantes, filtrage, nbrPlants, totalPrice, quantityStock } from "./api.js"
-import { plants } from "./data.json/plantes.js"
+import {getPlantes, createPlantes, deletPlantes, modifyPlantes, filtrage, nbrPlants, totalPrice, quantityStock, getCities } from "./api.js"
+
 const liste = document.getElementById("liste")
 const nom = document.getElementById("nom")
 const category = document.getElementById("category")
@@ -16,6 +16,7 @@ const errPrix = document.getElementById("errPrix")
 const modal = document.getElementById("modal")
 const modalSup = document.getElementById("modal-suppression")
 const modalTitre = document.getElementById("modal-titre")
+
 
 let allProducts = []
 let idASupprimer = null
@@ -92,12 +93,14 @@ export function afficher(items) {
 
         card.append(image, name, scientificName, category, exposition, quantity, price, btnSup, btnModify)
         liste.appendChild(card)
-    })
+        
+    }) 
 }
 function charger() {
     allProducts = getPlantes()
     afficher(allProducts)
     aficherDashboard()
+    afficherVilles()
 }
 // live search and filtrage et le tri
 const search = document.getElementById("search-input")    //live search
@@ -227,5 +230,19 @@ function aficherDashboard() {
     quantityTotal.textContent = quantityStock()
 }
 
+const selectVille = document.getElementById("ville")
+function afficherVilles() {
+    const villes = getCities()
+    selectVille.textContent = ""
 
+    const defaut = document.createElement("option")
+    defaut.textContent = "Choisir une ville"
+    selectVille.appendChild(defaut)
+    villes.forEach((v) => {
+        const option = document.createElement("option")
+        option.textContent = v.city
+        selectVille.appendChild(option)
+    })
+}
 charger() 
+

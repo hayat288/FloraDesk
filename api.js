@@ -1,5 +1,6 @@
 import { plants } from "./data.json/plantes.js"
 import { afficher } from "./main.js"
+import { cities } from "./data.json/cities.js"
 
 
 export function getPlantes() {
@@ -84,3 +85,10 @@ console.log(stock);
 return stock
    
 }
+
+export function getCities() {
+    return cities;
+}
+console.log(cities);
+
+
