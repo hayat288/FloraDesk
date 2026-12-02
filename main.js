@@ -1,4 +1,4 @@
-import { getPlantes, createPlantes, deletPlantes, modifyPlantes, filtrage} from "./api.js"
+import { getPlantes, createPlantes, deletPlantes, modifyPlantes, filtrage, nbrPlants, totalPrice, quantityStock } from "./api.js"
 import { plants } from "./data.json/plantes.js"
 const liste = document.getElementById("liste")
 const nom = document.getElementById("nom")
@@ -68,7 +68,7 @@ export function afficher(items) {
         btnSup.addEventListener("click", () => {
             idASupprimer = c.id
             console.log(idASupprimer);
-            
+
             modalSup.showModal()
         })
 
@@ -97,13 +97,14 @@ export function afficher(items) {
 function charger() {
     allProducts = getPlantes()
     afficher(allProducts)
+    aficherDashboard()
 }
 // live search and filtrage et le tri
 const search = document.getElementById("search-input")    //live search
 const selectedValue = document.getElementById("filter")   // filtrage par category
 const selectedTri = document.getElementById("tri")        //le tri
 
-search.addEventListener("input",filtrage)
+search.addEventListener("input", filtrage)
 selectedValue.addEventListener("change", filtrage)
 selectedTri.addEventListener("change", filtrage)
 // btn d'ajouter
@@ -153,8 +154,8 @@ form.addEventListener("submit", (e) => {
             scientificName: document.getElementById("nomScientifique").value.trim(),
             category: category.value,
             exposition: exposition.value,
-            quantity:quantite.value,
-            price: prix.value,
+            quantity: Number(quantite.value),
+            price: Number(prix.value),
             image: document.getElementById("image").value.trim()
         }
 
@@ -164,9 +165,11 @@ form.addEventListener("submit", (e) => {
         if (idModif === null) {
             nouvellePlante.id = Date.now()
             ok = createPlantes(nouvellePlante)
+            aficherDashboard()
             message = "Your card has been created"
         } else {
             ok = modifyPlantes(idModif, nouvellePlante)
+            aficherDashboard()
             message = "Your card has been updated"
         }
 
@@ -204,6 +207,7 @@ confirmSup.addEventListener("click", () => {
 
     if (ok) {
         afficher(allProducts)
+        aficherDashboard()
         modalSup.close()
         idASupprimer = null
         Swal.fire({
@@ -213,5 +217,15 @@ confirmSup.addEventListener("click", () => {
         })
     }
 })
-  
+
+const references = document.getElementById("references")
+const prixTotal = document.getElementById("prix-total")
+const quantityTotal = document.getElementById("quantity-total")
+function aficherDashboard() {
+    references.textContent = nbrPlants()
+    prixTotal.textContent = totalPrice()
+    quantityTotal.textContent = quantityStock()
+}
+
+
 charger() 

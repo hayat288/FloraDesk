@@ -26,8 +26,8 @@ export function modifyPlantes(id, nouvellesDonnees) {
     plante.scientificName = nouvellesDonnees.scientificName
     plante.category = nouvellesDonnees.category
     plante.exposition = nouvellesDonnees.exposition
-    plante.quantity = nouvellesDonnees.quantity
-    plante.price = nouvellesDonnees.price
+    plante.quantity = Number(nouvellesDonnees.quantity)
+    plante.price = Number(nouvellesDonnees.price)
     plante.image = nouvellesDonnees.image
     return true
 }
@@ -62,4 +62,25 @@ export function filtrage() {
         resultat.sort((a, b) => b.quantity - a.quantity);
     }
     afficher(resultat)
+}
+export function nbrPlants(){
+    const numPlants = plants.length
+    return numPlants
+}
+
+export function totalPrice (){
+    const total = plants.reduce((somme, p)=>{
+        return somme + p.quantity*p.price
+    },0)
+    console.log(total);
+    return total
+    
+}
+export function quantityStock() {
+const stock = plants.reduce((somme, p)=>{
+    return somme + p.quantity
+},0) 
+console.log(stock);
+return stock
+   
 }
