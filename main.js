@@ -1,4 +1,5 @@
-import {getPlantes, createPlantes, deletPlantes, modifyPlantes, filtrage, nbrPlants, totalPrice, quantityStock, getCities } from "./api.js"
+import { getPlantes, createPlantes, deletPlantes, modifyPlantes, filtrage, nbrPlants, totalPrice, quantityStock } from "./ui.js"
+import { getCities, getCoordinates } from "./api.js"
 
 const liste = document.getElementById("liste")
 const nom = document.getElementById("nom")
@@ -93,8 +94,8 @@ export function afficher(items) {
 
         card.append(image, name, scientificName, category, exposition, quantity, price, btnSup, btnModify)
         liste.appendChild(card)
-        
-    }) 
+
+    })
 }
 function charger() {
     allProducts = getPlantes()
@@ -224,25 +225,96 @@ confirmSup.addEventListener("click", () => {
 const references = document.getElementById("references")
 const prixTotal = document.getElementById("prix-total")
 const quantityTotal = document.getElementById("quantity-total")
+
+
+// const selectVille = document.getElementById("ville")
+const meteoVille = document.getElementById("meteo-ville")
 function aficherDashboard() {
     references.textContent = nbrPlants()
     prixTotal.textContent = totalPrice()
     quantityTotal.textContent = quantityStock()
 }
 
+
+
 const selectVille = document.getElementById("ville")
+const meteoTemp = document.getElementById("meteo-temp")
+const meteoVent = document.getElementById("meteo-vent")
+const meteoPluie = document.getElementById("meteo-pluie")
+const risquePluis = document.getElementById("risque de pluis")
+const meteoConseil = document.getElementById("meteo-conseil")
+
 function afficherVilles() {
-    const villes = getCities()
     selectVille.textContent = ""
 
     const defaut = document.createElement("option")
+    defaut.value = ""
     defaut.textContent = "Choisir une ville"
     selectVille.appendChild(defaut)
-    villes.forEach((v) => {
+
+    getCities().forEach((v) => {
         const option = document.createElement("option")
-        option.textContent = v.city
+
+        option.textContent = v.name
+        option.value = v.name
+        //    option.value = `${v.latitude},${v.longitude}`
         selectVille.appendChild(option)
+        // console.log(selectVille);
+
     })
 }
-charger() 
+selectVille.addEventListener("change", async () => {
+    const ville = selectVille.value
+    // console.log(ville);
+    if (ville === "") {
+        meteoVille.textContent = ""
+        meteoTemp.textContent = "°C"
+        meteoVent.textContent = "km/h"
+        meteoPluie.textContent = "mm"
+        risquePluis.textContent = "%"
+        meteoConseil.textContent = ""
+    } else {
+        meteoVille.textContent = ville
+        const villeChoisie = getCities().find((v) => v.name === ville)
 
+        // console.log(villeChoisie.latitude, villeChoisie.longitude)
+        try {
+            const meteo = await getCoordinates(villeChoisie.latitude, villeChoisie.longitude)
+            console.log(meteo)
+            meteoTemp.textContent = `${meteo.current.temperature_2m} °C`
+            meteoVent.textContent = `${meteo.current.wind_speed_10m} km/h`
+            meteoPluie.textContent = `${meteo.current.rain} mm`
+            risquePluis.textContent = `${meteo.current.relative_humidity_2m} %`
+            meteoConseil.textContent = genererConseil(
+                meteo.current.temperature_2m,
+                meteo.current.wind_speed_10m,
+                meteo.current.rain,
+                meteo.current.relative_humidity_2m
+            );
+            // meteoConseil.textContent 
+
+        } catch (error) {
+            console.log(error.response?.data)
+        }
+    }
+
+})
+function genererConseil(temp, vent, pluie, risque) {
+    if (temp <= 2) {
+        return "❄️ Risque de gel : protège les plantes fragiles.";
+    }
+    if (temp >= 35) {
+        return "🔥 Forte chaleur : arrose tôt le matin ou le soir et ombre les jeunes plants.";
+    }
+    if (vent >= 40) {
+        return "💨 Vent fort : mets à l'abri les plantes hautes et fixe les tuteurs.";
+    }
+    if (pluie > 0 || risque >= 70) {
+        return "🌧️ Pluie prévue : pas besoin d'arroser aujourd'hui.";
+    }
+    if (risque >= 40) {
+        return "⛅ Pluie possible : attends avant d'arroser.";
+    }
+    return "☀️ Temps sec : pense à arroser les plantes.";
+}
+charger()

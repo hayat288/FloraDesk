@@ -40,33 +40,41 @@
                 </h2>
 
                 <p class="text-secondary small mb-3">
-                    📍Ville : <span id="meteo-ville" class="fw-bold text-dark">.....</span>
+                    📍Ville : <span id="meteo-ville" class="fw-bold text-dark"></span>
                 </p>
 
                 <div id="meteo-contenu" class="row g-2">
 
                     <div class="row g-3 mb-3">
-                        <div class="col-12 col-md-4">
+                        <div class="col-12 col-md-3">
                             <div class="bg-success bg-opacity-10 rounded-3 p-3 h-100">
                                 <span class="small text-secondary d-block">Température</span>
                                 <p id="meteo-temp" class="fw-semibold fs-5 mb-0">°C</p>
                             </div>
                         </div>
 
-                        <div class="col-12 col-md-4">
+                        <div class="col-12 col-md-3">
                             <div class="bg-success bg-opacity-10 rounded-3 p-3 h-100">
                                 <span class="small text-secondary d-block">Vent</span>
                                 <p id="meteo-vent" class="fw-semibold fs-5 mb-0">km/h</p>
                             </div>
                         </div>
 
-                        <div class="col-12 col-md-4">
+                        <div class="col-12 col-md-3">
                             <div class="bg-success bg-opacity-10 rounded-3 p-3 h-100">
                                 <span class="small text-secondary d-block">Précipitations</span>
                                 <p id="meteo-pluie" class="fw-semibold fs-5 mb-0"> mm</p>
                             </div>
                         </div>
+
+                        <div class="col-12 col-md-3">
+                            <div class="bg-success bg-opacity-10 rounded-3 p-3 h-100">
+                                <span class="small text-secondary d-block">Risque de pluis</span>
+                                <p id="risque de pluis" class="fw-semibold fs-5 mb-0"> %</p>
+                            </div>
+                        </div>
                     </div>
+
                     <div class="row">
                         <div class="col-12">
                             <div class="rounded-3 p-3 d-flex align-items-start gap-3 border-start border-4"
@@ -95,7 +103,7 @@
                 <article class="card border-0 shadow-sm h-100">
                     <div class="card-body p-4">
                         <h3 class="text-secondary fs-6 mb-3">
-                            🌱 Références
+                            🌱 Références en stock
                         </h3>
 
                         <p id="references" class="fs-2 fw-bold text-success mb-0">
@@ -110,7 +118,7 @@
                 <article class="card border-0 shadow-sm h-100">
                     <div class="card-body p-4">
                         <h3 class="text-secondary fs-6 mb-3">
-                            📦 Quantité totale
+                            📦 unités en stock
                         </h3>
 
                         <p id="quantity-total" class="fs-2 fw-bold text-primary mb-0"></p>
@@ -123,7 +131,7 @@
                 <article class="card border-0 shadow-sm h-100">
                     <div class="card-body p-4">
                         <h3 class="text-secondary fs-6 mb-3">
-                            💰 Valeur du stock
+                            💰 Valeur de l'invantaire
                         </h3>
 
                         <p class="fs-2 fw-bold text-warning mb-0">
@@ -210,7 +218,7 @@
             </div>
 
 
-            <div id="liste" class="grille row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4"></div>
+            <div id="liste" class="grille row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4"></div>
         </section>
     </main>
 
