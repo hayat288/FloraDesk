@@ -44,6 +44,11 @@
                 </p>
 
                 <div id="meteo-contenu" class="row g-2">
+                    <!-- Loader -->
+            <div id="loader" class="etat text-center py-5 text-secondary" hidden>
+                <div class="spinner-border text-success mb-2" role="status"></div>
+                <p class="mb-0">loading...</p>
+            </div>
 
                     <div class="row g-3 mb-3">
                         <div class="col-12 col-md-3">
@@ -204,14 +209,7 @@
 
         <section class="inventaire my-4">
             <h2 id="titre-inventaire" class="visually-hidden">Inventaire des plantes</h2>
-
-            <!-- Loader -->
-            <div id="loader" class="etat text-center py-5 text-secondary" hidden>
-                <div class="spinner-border text-success mb-2" role="status"></div>
-                <p class="mb-0">Consultation du carnet...</p>
-            </div>
-
-            <!-- Vide -->
+        <!-- Vide -->
             <div id="vide" class="etat text-center py-5 bg-white border rounded-3 text-secondary" hidden>
                 <p class="mb-0">Aucun spécimen trouvé dans l'herbier.</p>
             </div>

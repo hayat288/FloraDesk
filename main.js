@@ -255,15 +255,13 @@ const risquePluis = document.getElementById("risque-pluie")
 const meteoConseil = document.getElementById("meteo-conseil")
 const erreurMeteo = document.getElementById("erreur")
 const tryAgain = document.getElementById("btn-reessayer")
+const loading = document.getElementById("loader") 
 function errhandling() {
-    // erreurMeteo.classList.remove("d-none")
     erreurMeteo.hidden=false
 }
 
 function afficherVilles() {
     selectVille.textContent = ""
-    
-    // erreurMeteo.classList.add("d-none")
 
     const defaut = document.createElement("option")
     defaut.value = ""
@@ -295,6 +293,7 @@ async function chargerMeteo() {
         const villeChoisie = getCities().find((v) => v.name === ville)
 
         // console.log(villeChoisie.latitude, villeChoisie.longitude)
+        loading.hidden = false
         try {
             const meteo = await getCoordinates(villeChoisie.latitude, villeChoisie.longitude)
             console.log(meteo)
@@ -313,6 +312,8 @@ async function chargerMeteo() {
             console.error(error)
             errhandling()
             
+        }finally{
+            loading.hidden = true
         }
     }
 
