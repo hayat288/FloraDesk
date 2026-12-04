@@ -1,5 +1,6 @@
 import { getPlantes, createPlantes, deletPlantes, modifyPlantes, filtrage, nbrPlants, totalPrice, quantityStock } from "./ui.js"
-import { getCities, getCoordinates } from "./api.js"
+import { getCities, getCoordinates, recup } from "./api.js"
+import { plants } from "./data.json/plantes.js"
 
 const liste = document.getElementById("liste")
 const nom = document.getElementById("nom")
@@ -19,12 +20,20 @@ const modalSup = document.getElementById("modal-suppression")
 const modalTitre = document.getElementById("modal-titre")
 
 
+const vide = document.getElementById("vide")
+
 let allProducts = []
 let idASupprimer = null
 let idModif = null
 
 export function afficher(items) {
     liste.innerHTML = ""
+
+    if (plants.length === 0) {
+        vide.hidden = false
+        return
+    }
+    vide.hidden = true
 
     items.forEach(c => {
         const card = document.createElement("div")
@@ -97,6 +106,7 @@ export function afficher(items) {
 
     })
 }
+
 function charger() {
     allProducts = getPlantes()
     afficher(allProducts)
@@ -241,11 +251,19 @@ const selectVille = document.getElementById("ville")
 const meteoTemp = document.getElementById("meteo-temp")
 const meteoVent = document.getElementById("meteo-vent")
 const meteoPluie = document.getElementById("meteo-pluie")
-const risquePluis = document.getElementById("risque de pluis")
+const risquePluis = document.getElementById("risque-pluie")
 const meteoConseil = document.getElementById("meteo-conseil")
+const erreurMeteo = document.getElementById("erreur")
+const tryAgain = document.getElementById("btn-reessayer")
+function errhandling() {
+    // erreurMeteo.classList.remove("d-none")
+    erreurMeteo.hidden=false
+}
 
 function afficherVilles() {
     selectVille.textContent = ""
+    
+    // erreurMeteo.classList.add("d-none")
 
     const defaut = document.createElement("option")
     defaut.value = ""
@@ -257,13 +275,12 @@ function afficherVilles() {
 
         option.textContent = v.name
         option.value = v.name
-        //    option.value = `${v.latitude},${v.longitude}`
         selectVille.appendChild(option)
-        // console.log(selectVille);
+
 
     })
 }
-selectVille.addEventListener("change", async () => {
+async function chargerMeteo() {
     const ville = selectVille.value
     // console.log(ville);
     if (ville === "") {
@@ -291,14 +308,21 @@ selectVille.addEventListener("change", async () => {
                 meteo.current.rain,
                 meteo.current.relative_humidity_2m
             );
-            // meteoConseil.textContent 
 
         } catch (error) {
-            console.log(error.response?.data)
+            console.error(error)
+            errhandling()
+            
         }
     }
 
-})
+}
+selectVille.addEventListener("change", chargerMeteo)
+tryAgain.addEventListener("click",()=>{
+erreurMeteo.hidden=true
+ chargerMeteo()
+}
+   )
 function genererConseil(temp, vent, pluie, risque) {
     if (temp <= 2) {
         return "❄️ Risque de gel : protège les plantes fragiles.";
