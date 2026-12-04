@@ -67,6 +67,7 @@ export function filtrage() {
 export function nbrPlants(){
     const numPlants = plants.length
     return numPlants
+    
 }
 
 export function totalPrice (){

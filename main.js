@@ -3,6 +3,7 @@ import { getCities, getCoordinates, recup } from "./api.js"
 import { plants } from "./data.json/plantes.js"
 
 const liste = document.getElementById("liste")
+const listVide = document.getElementById("vide")
 const nom = document.getElementById("nom")
 const category = document.getElementById("category")
 const exposition = document.getElementById("exposition")
@@ -20,7 +21,6 @@ const modalSup = document.getElementById("modal-suppression")
 const modalTitre = document.getElementById("modal-titre")
 
 
-const vide = document.getElementById("vide")
 
 let allProducts = []
 let idASupprimer = null
@@ -29,11 +29,12 @@ let idModif = null
 export function afficher(items) {
     liste.innerHTML = ""
 
-    if (plants.length === 0) {
-        vide.hidden = false
-        return
+      if (items.length === 0) {
+        listVide.hidden = false
+
+       return
     }
-    vide.hidden = true
+    listVide.hidden = true
 
     items.forEach(c => {
         const card = document.createElement("div")
@@ -103,6 +104,7 @@ export function afficher(items) {
 
         card.append(image, name, scientificName, category, exposition, quantity, price, btnSup, btnModify)
         liste.appendChild(card)
+      
 
     })
 }
@@ -237,8 +239,7 @@ const prixTotal = document.getElementById("prix-total")
 const quantityTotal = document.getElementById("quantity-total")
 
 
-// const selectVille = document.getElementById("ville")
-const meteoVille = document.getElementById("meteo-ville")
+
 function aficherDashboard() {
     references.textContent = nbrPlants()
     prixTotal.textContent = totalPrice()
@@ -248,6 +249,7 @@ function aficherDashboard() {
 
 
 const selectVille = document.getElementById("ville")
+const meteoVille = document.getElementById("meteo-ville")
 const meteoTemp = document.getElementById("meteo-temp")
 const meteoVent = document.getElementById("meteo-vent")
 const meteoPluie = document.getElementById("meteo-pluie")
