@@ -214,7 +214,7 @@
     <!-- modale d'ajout et de modification  -->
     <dialog id="modal" aria-labelledby="modal-titre" class="border-0 rounded-3 p-0 shadow-lg bg-white"
         style="width: min(94vw, 620px); max-width: 100%;">
-        <section id="form-plante" novalidate class="p-4 p-sm-5">
+        <form id="form-plante" novalidate class="p-4 p-sm-5">
 
             <div class="mb-4">
                 <h2 id="modal-titre" class="h4 fw-bold text-dark mb-1">Ajouter une plante</h2>
@@ -303,12 +303,12 @@
                 <button type="button" id="btn-annuler" class="btn btn-light border px-4 py-2 fw-medium">
                     Annuler
                 </button>
-                <button type="button" id="btn-enregistrer" class="btn text-white px-4 py-2 fw-semibold"
+                <button type="submit" id="btn-enregistrer" class="btn text-white px-4 py-2 fw-semibold"
                     style="background-color: #2f5d3a;">
                     Enregistrer
                 </button>
             </div>
-        </section>
+        </form>
     </dialog>
 
     <!-- modul de suppression -->

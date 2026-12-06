@@ -146,6 +146,7 @@ form.addEventListener("submit", (e) => {
         errNom.textContent = "Champ obligatoire"
         valide = false
     }
+
     if (category.value === "") {
         errCategory.textContent = "Champ obligatoire"
         valide = false
