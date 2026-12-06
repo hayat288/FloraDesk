@@ -25,6 +25,7 @@ const modalTitre = document.getElementById("modal-titre")
 let allProducts = []
 let idASupprimer = null
 let idModif = null
+let catt = []
 
 export function afficher(items) {
     liste.innerHTML = ""
@@ -57,7 +58,7 @@ export function afficher(items) {
         quantity.textContent = " quantity: " + c.quantity
         if (c.quantity <= 5) {
             const msg = document.createElement("p");
-            msg.textContent = "⚠️ Stock faible !";
+            msg.textContent = " Stock faible !";
             msg.classList.add
             msg.style.color = "white";
             msg.style.backgroundColor = "red"
@@ -100,7 +101,6 @@ export function afficher(items) {
             document.getElementById("image").value = c.image
             modal.showModal()
         })
-
 
         card.append(image, name, scientificName, category, exposition, quantity, price, btnSup, btnModify)
         liste.appendChild(card)
@@ -328,20 +328,20 @@ erreurMeteo.hidden=true
    )
 function genererConseil(temp, vent, pluie, risque) {
     if (temp <= 2) {
-        return "❄️ Risque de gel : protège les plantes fragiles.";
+        return " Risque de gel : protège les plantes fragiles.";
     }
     if (temp >= 35) {
-        return "🔥 Forte chaleur : arrose tôt le matin ou le soir et ombre les jeunes plants.";
+        return " Forte chaleur : arrose tôt le matin ou le soir et ombre les jeunes plants.";
     }
     if (vent >= 40) {
-        return "💨 Vent fort : mets à l'abri les plantes hautes et fixe les tuteurs.";
+        return " Vent fort : mets à l'abri les plantes hautes et fixe les tuteurs.";
     }
     if (pluie > 0 || risque >= 70) {
-        return "🌧️ Pluie prévue : pas besoin d'arroser aujourd'hui.";
+        return " Pluie prévue : pas besoin d'arroser aujourd'hui.";
     }
     if (risque >= 40) {
-        return "⛅ Pluie possible : attends avant d'arroser.";
+        return " Pluie possible : attends avant d'arroser.";
     }
-    return "☀️ Temps sec : pense à arroser les plantes.";
+    return " Temps sec : pense à arroser les plantes.";
 }
 charger()
