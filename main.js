@@ -21,6 +21,7 @@ const modalSup = document.getElementById("modal-suppression")
 const modalTitre = document.getElementById("modal-titre")
 
 
+
 let allProducts = []
 let idASupprimer = null
 let idModif = null
