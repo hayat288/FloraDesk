@@ -1,5 +1,3 @@
-<<<<<<< Updated upstream
-=======
 import { getPlantes, createPlantes, deletPlantes, modifyPlantes, filtrage, nbrPlants, totalPrice, quantityStock } from "./ui.js"
 import { getCities, getCoordinates, recup } from "./api.js"
 import { plants } from "./data.json/plantes.js"
@@ -347,4 +345,3 @@ function genererConseil(temp, vent, pluie, risque) {
     return " Temps sec : pense à arroser les plantes.";
 }
 charger()
->>>>>>> Stashed changes
