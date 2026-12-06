@@ -21,7 +21,6 @@ const modalSup = document.getElementById("modal-suppression")
 const modalTitre = document.getElementById("modal-titre")
 
 
-
 let allProducts = []
 let idASupprimer = null
 let idModif = null
@@ -236,7 +235,6 @@ confirmSup.addEventListener("click", () => {
 const references = document.getElementById("references")
 const prixTotal = document.getElementById("prix-total")
 const quantityTotal = document.getElementById("quantity-total")
-
 
 
 function aficherDashboard() {
