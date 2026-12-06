@@ -3,4 +3,107 @@
 }
 .footer{
     background-color: rgb(119, 156, 119);
+<<<<<<< Updated upstream
 }
+=======
+}
+
+/* plants  */
+.plts {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;      /* 2 colonnes */
+  gap: 8px;
+  align-content: start;
+  background: #f4f8f2;
+  border-radius: 18px;
+  padding-bottom: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* Image + titre + nom scientifique */
+.img,
+.name,
+.name + h6 {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Image ---------- */
+.img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+/* ---------- Badge Stock faible ---------- */
+.plts > p {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  margin: 0;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Titre ---------- */
+.name {
+  margin: 12px 16px 0;
+  font-size: 1.45rem;
+  color: rgb(70, 120, 70);
+}
+.name + h6 {                       /* nom scientifique */
+  margin: 0 16px 6px;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: #7a877a;
+}
+
+/* ---------- Les infos  ---------- */
+.name + h6 + h6 + h6 + h6 + h6  {
+  margin: 0 8px;
+  padding: 9px 12px;
+  background: white;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #3b4a3b;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+/* marges extérieures : colonne gauche / droite */
+.name + h6 + h6 + h6 + h6 + h6 :nth-of-type(odd)  { margin-left: 16px; }
+.name + h6 + h6 + h6 + h6 + h6 :nth-of-type(even) { margin-right: 16px; }
+
+/* prix */
+.name + h6 + h6 + h6 + h6 + h6 {
+  background: rgb(82, 129, 82);
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ---------- Boutons modifier / supprimer ---------- */
+.btnSup,
+.btnModify {
+  position: absolute;
+  top: 10px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin: 0;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.btnSup    { right: 10px; }
+.btnModify { right: 52px; }
+>>>>>>> Stashed changes
