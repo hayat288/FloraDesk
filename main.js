@@ -81,7 +81,6 @@ export function afficher(items) {
         btnSup.addEventListener("click", () => {
             idASupprimer = c.id
             console.log(idASupprimer);
-
             modalSup.showModal()
         })
 
