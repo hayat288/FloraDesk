@@ -31,6 +31,7 @@ export function modifyPlantes(id, nouvellesDonnees) {
     plante.price = Number(nouvellesDonnees.price)
     plante.image = nouvellesDonnees.image
     return true
+
 }
 
 const search = document.getElementById("search-input")
@@ -43,10 +44,11 @@ export function filtrage() {
     const category = selectedValue.value
     const tri = selectedTri.value;
 
-    console.log(category);
+    // console.log(category);
     const resultat = plants.filter((t) => {
         const nameSearch = t.name.toLowerCase().trim().includes(valeur) //live serach
         const categoryFiltre = category === "all" || t.category === category  // le filtrage par category
+        
         return nameSearch && categoryFiltre
     })
     if (tri === "nom-asc") {                                  // le tri
@@ -64,27 +66,27 @@ export function filtrage() {
     }
     afficher(resultat)
 }
-export function nbrPlants(){
+export function nbrPlants() {
     const numPlants = plants.length
     return numPlants
-    
+
 }
 
-export function totalPrice (){
-    const total = plants.reduce((somme, p)=>{
-        return somme + p.quantity*p.price
-    },0)
+export function totalPrice() {
+    const total = plants.reduce((somme, p) => {
+        return somme + p.quantity * p.price
+    }, 0)
     console.log(total);
     return total
-    
+
 }
 export function quantityStock() {
-const stock = plants.reduce((somme, p)=>{
-    return somme + p.quantity
-},0) 
-console.log(stock);
-return stock
-   
+    const stock = plants.reduce((somme, p) => {
+        return somme + p.quantity
+    }, 0)
+    console.log(stock);
+    return stock
+
 }
 
 export function getCities() {

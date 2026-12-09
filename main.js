@@ -1,6 +1,5 @@
 import { getPlantes, createPlantes, deletPlantes, modifyPlantes, filtrage, nbrPlants, totalPrice, quantityStock } from "./ui.js"
 import { getCities, getCoordinates, recup } from "./api.js"
-import { plants } from "./data.json/plantes.js"
 
 const liste = document.getElementById("liste")
 const listVide = document.getElementById("vide")
@@ -25,15 +24,14 @@ const modalTitre = document.getElementById("modal-titre")
 let allProducts = []
 let idASupprimer = null
 let idModif = null
-let catt = []
 
 export function afficher(items) {
     liste.innerHTML = ""
 
-      if (items.length === 0) {
+    if (items.length === 0) {
         listVide.hidden = false
 
-       return
+        return
     }
     listVide.hidden = true
 
@@ -44,6 +42,7 @@ export function afficher(items) {
         const name = document.createElement("h4")
         name.textContent = c.name
         name.classList.add("name")
+
 
         const scientificName = document.createElement("h6")
         scientificName.textContent = c.scientificName
@@ -103,7 +102,6 @@ export function afficher(items) {
 
         card.append(image, name, scientificName, category, exposition, quantity, price, btnSup, btnModify)
         liste.appendChild(card)
-      
 
     })
 }
@@ -114,6 +112,7 @@ function charger() {
     aficherDashboard()
     afficherVilles()
 }
+
 // live search and filtrage et le tri
 const search = document.getElementById("search-input")    //live search
 const selectedValue = document.getElementById("filter")   // filtrage par category
@@ -134,6 +133,11 @@ const form = document.getElementById("form-plante")
 form.addEventListener("submit", (e) => {
     e.preventDefault()
 
+
+    const regexNom = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/
+    const regexQty = /^\d+$/
+    const regexPrix = /^\d+(\.\d{1,2})?$/
+
     errNom.textContent = ""
     errCategory.textContent = ""
     errExposition.textContent = ""
@@ -141,10 +145,10 @@ form.addEventListener("submit", (e) => {
     errPrix.textContent = ""
     let valide = true
 
-    if (nom.value.trim() === "") {
-        errNom.textContent = "Champ obligatoire"
-        valide = false
-    }
+    if (!regexNom.test(nom.value.trim())) {
+    errNom.textContent = "Nom invalide"
+    valide = false
+}
 
     if (category.value === "") {
         errCategory.textContent = "Champ obligatoire"
@@ -154,14 +158,14 @@ form.addEventListener("submit", (e) => {
         errExposition.textContent = "Champ obligatoire"
         valide = false
     }
-    if (quantite.value.trim() === "") {
-        errQty.textContent = "Champ obligatoire"
-        valide = false
-    }
-    if (prix.value.trim() === "") {
-        errPrix.textContent = "Champ obligatoire"
-        valide = false
-    }
+    if (!regexQty.test(quantite.value.trim())) {
+    errQty.textContent = "Quantité invalide"
+    valide = false
+}
+    if (!regexPrix.test(prix.value.trim())) {
+    errPrix.textContent = "Prix invalide"
+    valide = false
+}
 
     if (valide) {
         const nouvellePlante = {
@@ -255,9 +259,9 @@ const risquePluis = document.getElementById("risque-pluie")
 const meteoConseil = document.getElementById("meteo-conseil")
 const erreurMeteo = document.getElementById("erreur")
 const tryAgain = document.getElementById("btn-reessayer")
-const loading = document.getElementById("loader") 
+const loading = document.getElementById("loader")
 function errhandling() {
-    erreurMeteo.hidden=false
+    erreurMeteo.hidden = false
 }
 
 function afficherVilles() {
@@ -311,19 +315,19 @@ async function chargerMeteo() {
         } catch (error) {
             console.error(error)
             errhandling()
-            
-        }finally{
+
+        } finally {
             loading.hidden = true
         }
     }
 
 }
 selectVille.addEventListener("change", chargerMeteo)
-tryAgain.addEventListener("click",()=>{
-erreurMeteo.hidden=true
- chargerMeteo()
+tryAgain.addEventListener("click", () => {
+    erreurMeteo.hidden = true
+    chargerMeteo()
 }
-   )
+)
 function genererConseil(temp, vent, pluie, risque) {
     if (temp <= 2) {
         return " Risque de gel : protège les plantes fragiles.";
@@ -342,4 +346,5 @@ function genererConseil(temp, vent, pluie, risque) {
     }
     return " Temps sec : pense à arroser les plantes.";
 }
+
 charger()
